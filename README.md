@@ -1,77 +1,116 @@
 # WSPhoneBox
 
-Aplicación para Windows que reenvía las notificaciones de WhatsApp Beta a PhoneBox.
+WSPhoneBox es una aplicación para Windows que captura las notificaciones de WhatsApp y las reenvía automáticamente a PhoneBox.
 
 ## Características
 
-- Captura notificaciones de WhatsApp Beta.
+- Captura notificaciones de WhatsApp para Windows.
 - Reenvía el nombre del contacto y la vista previa del mensaje.
-- Integración con PhoneBox.
+- Integración con PhoneBox mediante conexión local.
 - Ejecución oculta en segundo plano.
 - Inicio automático con Windows.
+- Instalación y desinstalación mediante PowerShell.
 
-## Requisitos
+## 1. Requisitos
 
-- Windows 10 o Windows 11.
-- WhatsApp Beta instalado.
-- PhoneBox instalado y funcionando en el mismo PC.
+Antes de instalar WSPhoneBox necesitas:
+
+- Windows 10 o Windows 11 de 64 bits.
+- WhatsApp para Windows instalado y configurado.
+- PhoneBox instalado y funcionando en el mismo equipo.
 - .NET SDK 11.0.100.
 
-## Instalación para usuarios
+### Descargar .NET SDK
 
-### Antes de instalar
+1. Entra en la página oficial de Microsoft:
 
-WSPhoneBox necesita **.NET SDK 11.0.100** para instalarse y compilarse.
+   https://dotnet.microsoft.com/es-es/download/dotnet/11.0
 
-Si todavía no lo tienes, descárgalo desde la página oficial:
+2. Busca la sección **SDK 11.0.100**.
+3. En la fila de Windows, selecciona **x64** dentro de Instaladores.
+4. Descarga y ejecuta el instalador.
+5. Sigue las instrucciones hasta terminar la instalación.
 
-https://dotnet.microsoft.com/download/dotnet/11.0
+**Importante:** debes instalar .NET SDK, no solamente .NET Runtime. El SDK es necesario para que el instalador de WSPhoneBox pueda compilar la aplicación.
 
-Asegúrate de instalar el **SDK**, no solamente el Runtime.
+## 2. Descargar WSPhoneBox
 
-### Pasos de instalación
+1. Entra en el repositorio oficial:
 
-1. Descarga el proyecto desde GitHub mediante **Code → Download ZIP**.
-2. Extrae el contenido del archivo ZIP en una carpeta.
-3. Abre PowerShell dentro de esa carpeta.
-4. Ejecuta este comando:
+   https://github.com/FabrxST/WSPhoneBox
+
+2. Pulsa el botón verde **Code**.
+3. Selecciona **Download ZIP**.
+4. Espera a que termine la descarga.
+5. Busca el archivo ZIP descargado, normalmente en la carpeta Descargas.
+6. Haz clic derecho sobre él y selecciona **Extraer todo**.
+7. Abre la carpeta extraída llamada `WSPhoneBox-main`.
+
+No necesitas descargar ningún otro archivo ni generar el ejecutable manualmente.
+
+## 3. Instalar WSPhoneBox
+
+1. Abre la carpeta `WSPhoneBox-main` que acabas de extraer.
+2. Haz clic en la barra de direcciones del Explorador de archivos, donde aparece la ruta de la carpeta.
+3. Escribe `powershell` y pulsa Enter.
+4. Se abrirá una ventana de PowerShell.
+5. Copia el siguiente comando, pégalo en PowerShell y pulsa Enter:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\install.ps1"
 ```
 
-El instalador compilará automáticamente la aplicación, copiará los archivos necesarios y configurará el inicio automático de Windows.
+6. Espera a que termine el proceso.
 
-**No necesitas compilar la aplicación manualmente.**
+El instalador realizará automáticamente las siguientes tareas:
 
-## Iniciar manualmente
+- Compilar la aplicación.
+- Generar el ejecutable.
+- Copiar los archivos necesarios.
+- Configurar el inicio automático con Windows.
+- Preparar la ejecución oculta en segundo plano.
 
-WSPhoneBox se inicia automáticamente con Windows. Si deseas iniciarlo manualmente:
+Cuando aparezca el mensaje **WhatsAppPhoneBox instalado correctamente**, la instalación habrá terminado.
+
+## 4. Iniciar WSPhoneBox
+
+Después de instalarlo, WSPhoneBox queda configurado para iniciarse automáticamente cuando vuelvas a iniciar sesión en Windows.
+
+**Para ejecutarlo inmediatamente, sin reiniciar el equipo**, abre PowerShell y ejecuta:
 
 ```powershell
-Start-Process "$env:LOCALAPPDATA\WhatsAppPhoneBox\WhatsAppPhoneBox.vbs"
+Start-Process "$env:LOCALAPPDATA\WhatsAppPhoneBox\WhatsAppPhoneBox.exe"
 ```
 
-## Desinstalación
+No necesitas volver a ejecutar el instalador.
 
-Abre PowerShell dentro de la carpeta del proyecto y ejecuta:
+A partir del siguiente inicio de sesión de Windows, WSPhoneBox se iniciará automáticamente y funcionará oculto en segundo plano.
+
+Mantén WhatsApp y PhoneBox funcionando para recibir las notificaciones.
+
+## 5. Desinstalar WSPhoneBox
+
+Si deseas eliminar la aplicación:
+
+1. Abre nuevamente la carpeta `WSPhoneBox-main` que extrajiste anteriormente.
+2. Haz clic en la barra de direcciones del Explorador de archivos.
+3. Escribe `powershell` y pulsa Enter.
+4. Copia y ejecuta este comando:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\uninstall.ps1"
 ```
 
-Esto eliminará la aplicación instalada y su inicio automático, pero conservará el código fuente.
+La aplicación y su inicio automático serán eliminados.
 
-## Información para desarrolladores
+**Recomendación:** conserva la carpeta `WSPhoneBox-main` para poder utilizar el desinstalador cuando lo necesites.
 
-Para generar el ejecutable manualmente:
+## Información adicional
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\build.ps1"
-```
+WSPhoneBox utiliza Windows UserNotificationListener para capturar las notificaciones de WhatsApp y enviarlas al servidor local de PhoneBox:
 
-## Funcionamiento
+`http://127.0.0.1:8765/api/notify`
 
-WhatsAppPhoneBox utiliza Windows UserNotificationListener para capturar las notificaciones de WhatsApp Beta y enviarlas al servidor local de PhoneBox.
+Para consultar el código fuente, los cambios y las instrucciones adicionales, visita el repositorio oficial:
 
-WhatsApp Beta y PhoneBox deben estar funcionando para que el reenvío pueda realizarse.
+https://github.com/FabrxST/WSPhoneBox
