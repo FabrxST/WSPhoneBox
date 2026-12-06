@@ -1,6 +1,8 @@
 # WSPhoneBox
 
-WSPhoneBox es una aplicación para Windows que captura las notificaciones de WhatsApp y las reenvía automáticamente a PhoneBox.
+WSPhoneBox es una aplicación para Windows que captura las notificaciones de WhatsApp Desktop y las reenvía automáticamente a dispositivos Android vinculados mediante PhoneBox.
+
+Es compatible con **WhatsApp normal y WhatsApp Beta**, funciona en segundo plano y puede configurarse para iniciarse automáticamente al iniciar sesión en Windows.
 
 ## Características
 
@@ -11,14 +13,16 @@ WSPhoneBox es una aplicación para Windows que captura las notificaciones de Wha
 - Inicio automático con Windows.
 - Instalación y desinstalación mediante PowerShell.
 
-## 1. Requisitos
+## Requisitos
 
-Antes de instalar WSPhoneBox necesitas:
+- Windows 10 (versión 2004 o posterior) o Windows 11, de 64 bits.
+- WhatsApp Desktop o WhatsApp Beta instalado en Windows.
+- PhoneBox instalado y configurado en un dispositivo Android.
+- Dispositivo Android previamente vinculado con PhoneBox.
+- Conexión entre el PC y el servidor local de PhoneBox.
+- .NET SDK 11.0.100 para instalar desde el código fuente.
 
-- Windows 10 o Windows 11 de 64 bits.
-- WhatsApp para Windows instalado y configurado.
-- PhoneBox instalado y funcionando en el mismo equipo.
-- .NET SDK 11.0.100.
+**Importante:** No es necesario tener WhatsApp normal y WhatsApp Beta instalados al mismo tiempo. WSPhoneBox detecta las notificaciones de cualquiera de las dos aplicaciones.
 
 ### Descargar .NET SDK
 
