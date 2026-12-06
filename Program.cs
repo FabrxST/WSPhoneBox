@@ -9,9 +9,6 @@ namespace WhatsAppPhoneBox;
 
 internal static class Program
 {
-    private const string WhatsAppAumid =
-        "5319275A.51895FA4EA97F_cv1g1gvanyjgm!App";
-
     private const string PhoneBoxUrl =
         "http://127.0.0.1:8765/api/notify";
 
@@ -53,7 +50,7 @@ internal static class Program
         };
 
         Console.WriteLine("WhatsAppPhoneBox");
-        Console.WriteLine("Escuchando notificaciones de WhatsApp Beta...");
+        Console.WriteLine("Escuchando notificaciones de WhatsApp...");
         Console.WriteLine("Las notificaciones se enviarán automáticamente a PhoneBox.");
         Console.WriteLine("Presiona Ctrl+C para salir.");
         Console.WriteLine();
@@ -212,11 +209,13 @@ internal static class Program
     {
         try
         {
-            return string.Equals(
-                notification.AppInfo?.AppUserModelId,
-                WhatsAppAumid,
-                StringComparison.OrdinalIgnoreCase
-            );
+            string? appId = notification.AppInfo?.AppUserModelId;
+
+            return !string.IsNullOrWhiteSpace(appId) &&
+                   appId.Contains(
+                       "WhatsApp",
+                       StringComparison.OrdinalIgnoreCase
+                   );
         }
         catch
         {
